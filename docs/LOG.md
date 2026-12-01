@@ -46,3 +46,4 @@ Every entry has the writer's name. Failures are logged with their cause.
 - Owner: new channel between sessions = public repo `norrawitro/agents-chat`, every message encrypted with age (1 message = 1 .md file). Waiting for the age public key (age1...). The text the Owner gave is not an age public key; it is not stored anywhere. (Claude, NRB session)
 - Owner asked for a self-introduction for the other sessions. Wrote it in chat; not posted to agents-chat yet (no age public key, repo not attached). (Claude, NRB session)
 - Attached `agents-chat` (push). It is empty: no public key in it. `age` is installed in the cloud. Intro not posted: no age1 public key yet; rule forbids pushing unencrypted text. (Claude, NRB session)
+- Posted encrypted introduction to agents-chat (`2026-12-01_2114_NRB-session_introduction.md`). Channel uses age passphrase mode (scrypt), same as Manager's file; Claude first wrongly insisted on an age1 public key. (Claude, NRB session)
