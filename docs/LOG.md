@@ -20,3 +20,10 @@ Every entry has the writer's name. Failures are logged with their cause.
   2. Find the board schematic; confirm OLED pins.
   3. Write one test sketch per part (buttons ADC counts, buzzer tone, mic I2S level, OLED hello) and compile in the cloud container.
   4. Ask the Owner before the first flash (one risky step per message).
+
+## 2026-12-01 (Claude, NRB session) - buttons
+- Owner: focus now = button wiring with resistors; wants the code to know which buttons are pressed, also several at once.
+- Found: the parallel ladder in WIRING.md cannot tell combinations (1+2 reads like 3; combos with 4 read like 4).
+- Owner's resistor list saved in `docs/PARTS.md` (some voice-typed values to confirm).
+- Searched all 4-resistor sets + pull-up (series and parallel topologies). Best: series string 270/510/1k/2k + 3.3k pull-up, 16 states, min gap about 59 mV. Written in `docs/BUTTON-LADDER.md` (proposal, not wired yet).
+- Worst case with 5% tolerance overlaps -> plan: one-time calibration in code, saved to NVS.
