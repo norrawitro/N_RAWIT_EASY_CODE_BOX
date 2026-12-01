@@ -95,3 +95,13 @@ SD   ------- GPIO7
 L/R  ------- GND   (left channel)
 ```
 Keep mic wires short (< 10 cm).
+
+### Buzzer decision (Owner has no transistor and no diode, 2026-12-01; Claude, NRB session)
+Use direct drive for now:
+```
+GPIO10 --[220]-- (+) BUZZER (-) -- GND
+```
+- Current about 3.3 V / (220 + coil) = about 13 mA (GPIO limit 40 mA, keep under 20 mA).
+- Coil spike: 220 ohm limits it; the chip's internal ESD diodes take the small rest. Small risk, accepted for testing only.
+- Quiet. Later buy S8050 + 1N4148 (cheap) and switch to Option B.
+- To confirm: coil resistance (multimeter across the buzzer).

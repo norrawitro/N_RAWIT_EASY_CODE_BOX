@@ -11,3 +11,6 @@ Read from a voice-typed message. **To confirm with the Owner:**
 
 ## Buzzer (Owner, 2026-12-01; Claude, NRB session)
 Passive, magnetic (coil + magnet), no built-in driver.
+
+## Not on hand (Owner, 2026-12-01)
+No transistors, no diodes. To buy: S8050 (NPN) + 1N4148.
