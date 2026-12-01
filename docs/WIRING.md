@@ -54,3 +54,37 @@ Decided 2026-12-01 (Manager cloud): the Owner has only 1k, 3.3k, 5.1k, 10k, so t
 
 Parts for 8 buttons: 4 x 10k (2 pull-ups + 2 for button 1), 2 x 5.1k, 2 x 3.3k, 2 x 1k.
 The thresholds in EASY CODE OS v0.1 (3000/2200/1400/600) do NOT match these values: change them to the ranges above. Gaps are smaller than before (about 370 counts between 1385 and 1015): read real counts on the serial monitor and adjust. Optional 100 nF capacitor from each node to GND against noise.
+
+## Buzzer and mic wiring (Claude, NRB session, 2026-12-01) - USE THIS ONE
+### Buzzer (passive, no built-in driver)
+Option A, direct (quiet, safe for GPIO): about 14 mA.
+```
+GPIO10 --[220]-- (+) BUZZER (-) -- GND
+```
+Option B, NPN driver (louder; needed for a magnetic buzzer or speaker).
+```
+3V3 ----+---------+
+        |         |
+     BUZZER     diode 1N4148 (stripe to 3V3)
+        |         |
+        +---------+
+        |
+        C
+GPIO10 --[1k]-- B   NPN (S8050 / 2N2222)
+        E
+        |
+       GND
+```
+To confirm: piezo or magnetic buzzer; NPN transistor and diode on hand?
+
+### Microphone (INMP441 type, model to confirm)
+```
+INMP441      ESP32-C3
+VDD  ------- 3V3   (never 5V)
+GND  ------- GND
+SCK  ------- GPIO4
+WS   ------- GPIO3
+SD   ------- GPIO7
+L/R  ------- GND   (left channel)
+```
+Keep mic wires short (< 10 cm).
