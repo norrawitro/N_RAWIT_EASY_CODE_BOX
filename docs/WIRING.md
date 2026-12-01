@@ -40,3 +40,17 @@ Optional extra on ladder A only (existing code also reads them): 1.2 kohm = RIGH
 3. Real ADC counts differ from the ideal ones (ESP32-C3 ADC is nonlinear near the top): read each button with the serial monitor and adjust thresholds if two ranges overlap. Set ADC attenuation to 11 dB.
 4. Names of the 8 buttons are only the names in the existing code; rename as the Owner wants.
 5. The existing code (EASY CODE OS v0.1) has no microphone or buzzer driver yet: that code must be written after wiring.
+
+## Ladder with the Owner's resistors (1k, 3.3k, 5.1k, 10k) - USE THIS ONE
+Decided 2026-12-01 (Manager cloud): the Owner has only 1k, 3.3k, 5.1k, 10k, so the 47k/18k/8.2k/3.3k table above is replaced. Same circuit: 10 kohm from 3V3 to the node (pull-up); each button connects the node to GND through its own resistor. Two ladders: A on GPIO0, B on GPIO1.
+
+| Position | Resistor to GND | Expected counts | New code range |
+|---|---|---|---|
+| none pressed | - | 4095 | > 3000 |
+| 1 | 10 kohm | about 2050 | 1700-3000 |
+| 2 | 5.1 kohm | about 1385 | 1200-1700 |
+| 3 | 3.3 kohm | about 1015 | 700-1200 |
+| 4 | 1 kohm | about 370 | below 700 |
+
+Parts for 8 buttons: 4 x 10k (2 pull-ups + 2 for button 1), 2 x 5.1k, 2 x 3.3k, 2 x 1k.
+The thresholds in EASY CODE OS v0.1 (3000/2200/1400/600) do NOT match these values: change them to the ranges above. Gaps are smaller than before (about 370 counts between 1385 and 1015): read real counts on the serial monitor and adjust. Optional 100 nF capacitor from each node to GND against noise.
