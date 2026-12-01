@@ -34,3 +34,4 @@ Every entry has the writer's name. Failures are logged with their cause.
 - OLED pins still unconfirmed (5/6 vs 8/9). Proposed: I2C scan sketch to find 0x3C.
 - Owner's order: save to the repo automatically every time. Added `CLAUDE.md` with this rule.
 - ❌ Claude drifted to the OLED I2C scan. Owner corrected: **current focus = button wiring with resistors** (LEFT on GPIO0, RIGHT on GPIO1). OLED waits.
+- Owner: the short sketch was not enough. Added full ASCII schematic for LEFT/RIGHT and the 4-leg tactile button note to `docs/BUTTON-LADDER.md`.

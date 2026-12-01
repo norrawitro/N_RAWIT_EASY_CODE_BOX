@@ -20,6 +20,49 @@ Parallel ladder (each button + resistor to GND): pressing two buttons puts the r
               |
              GND
 ```
+### Full schematic, both sides (Claude, 2026-12-01)
+```
+        LEFT side (GPIO0)                      RIGHT side (GPIO1)
+
+ 3V3 ──[ 3.3k ]──●──────► GPIO0         3V3 ──[ 3.3k ]──●──────► GPIO1
+                 │                                       │
+           A1 ●──┴──┐                              B1 ●──┴──┐
+              │     │                                 │     │
+            [270] [SW L1]                           [270] [SW R1]
+              │     │                                 │     │
+           A2 ●──┬──┘                              B2 ●──┬──┘
+                 │                                       │
+           A2 ●──┴──┐                              B2 ●──┴──┐
+              │     │                                 │     │
+            [510] [SW L2]                           [510] [SW R2]
+              │     │                                 │     │
+           A3 ●──┬──┘                              B3 ●──┬──┘
+                 │                                       │
+           A3 ●──┴──┐                              B3 ●──┴──┐
+              │     │                                 │     │
+            [ 1k] [SW L3]                           [ 1k] [SW R3]
+              │     │                                 │     │
+           A4 ●──┬──┘                              B4 ●──┬──┘
+                 │                                       │
+           A4 ●──┴──┐                              B4 ●──┴──┐
+              │     │                                 │     │
+            [ 2k] [SW L4]                           [ 2k] [SW R4]
+              │     │                                 │     │
+           A5 ●──┬──┘                              B5 ●──┬──┘
+                 │                                       │
+ GND ────────────●                      GND ─────────────●
+```
+Nodes with the same name are the same point (A1 = GPIO0 node, A5 = GND).
+Each switch is connected across (in parallel with) its own resistor: pressing it shorts that resistor.
+
+### Tactile button with 4 legs (6x6 mm)
+```
+   leg1 ●────● leg2      leg1-leg2 always connected
+        │ SW │           leg3-leg4 always connected
+   leg3 ●────● leg4      pressed: 1/2 connect to 3/4
+```
+Use two **diagonal** legs (leg1 + leg4): they are always on different sides, so the wiring is right whichever way the button is turned.
+
 Each button's two legs go to the two ends of its resistor. Pressing it shorts that resistor. Values are close to binary (1:2:4:8), so every combination gives a different total.
 Found by a search over all the Owner's resistors (best minimum gap, all states below 2500 mV, the ESP32-C3 ADC range at 11 dB).
 
