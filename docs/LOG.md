@@ -40,3 +40,4 @@ Every entry has the writer's name. Failures are logged with their cause.
 - Owner: buzzer is magnetic (coil + magnet). Decision: Option B (NPN + flyback diode). Asked: NPN and diode on hand? (Claude, NRB session)
 - Owner: no 2N2222. Listed other NPN that work; temporary direct drive + diode added. Asked what transistors/diodes are on hand. (Claude, NRB session)
 - Owner: no transistor, no diode. Decision: buzzer direct via 220 ohm (about 13 mA) for testing; buy S8050 + 1N4148 later. (Claude, NRB session)
+- Owner asked if Claude has enough data for a button test. Answer: enough for a raw-mV test; missing for decoding: confirm 2k/3.3k on hand; for flashing: USB type (native USB or CH340/CP210x) and which PC. (Claude, NRB session)
