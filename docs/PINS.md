@@ -18,8 +18,8 @@ GPIO0, GPIO1, GPIO2, TX, RX, 3V3, GND, 5V, GPIO3, GPIO4, GPIO5, GPIO6, GPIO7, GP
 | 2 | - | free (strapping, ADC1; keep free or input that is HIGH at boot) |
 | 3 | Mic WS | planned |
 | 4 | Mic SCK | planned |
-| 5 | OLED SDA? | **likely** (old record: `common-display/firmware/NrwOS/boards/c3oled.h`: SDA5/SCL6, I2C 0x3C, from the Arduino_GFX example ESP32_C3_OLED_7240; that port was compiled only, never flashed, so NOT verified on the board) |
-| 6 | OLED SCL? | **likely** (same source; confirm with the probe in `tests/button_test`) |
+| 5 | OLED SDA | **CONFIRMED 2026-12-01** by Serial "OLED: found SDA=5 SCL=6" (Vivobook i7 session). Old note: **likely** (old record: `common-display/firmware/NrwOS/boards/c3oled.h`: SDA5/SCL6, I2C 0x3C, from the Arduino_GFX example ESP32_C3_OLED_7240; that port was compiled only, never flashed, so NOT verified on the board) |
+| 6 | OLED SCL | **CONFIRMED 2026-12-01** (same Serial line). Old note: **likely** (same source; confirm with the probe in `tests/button_test`) |
 | 7 | Mic SD | planned |
 | 8 | OLED SDA? (old code) / strapping | **to confirm** (old code: SDA8/SCL9) |
 | 9 | OLED SCL? (old code) / strapping, maybe BOOT button | **to confirm** |
