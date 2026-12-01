@@ -37,3 +37,4 @@ Every entry has the writer's name. Failures are logged with their cause.
 - Owner: the short sketch was not enough. Added full ASCII schematic for LEFT/RIGHT and the 4-leg tactile button note to `docs/BUTTON-LADDER.md`.
 - Owner: two-side drawing wasted tokens and was misaligned. Replaced with one side, plain ASCII only.
 - Buzzer + mic wiring added to `docs/WIRING.md` (buzzer: direct 220 ohm or NPN driver; mic: INMP441 on GPIO3/4/7). Asked Owner: buzzer piezo or magnetic, NPN/diode on hand, mic marking. (Claude, NRB session)
+- Owner: buzzer is magnetic (coil + magnet). Decision: Option B (NPN + flyback diode). Asked: NPN and diode on hand? (Claude, NRB session)

@@ -75,7 +75,8 @@ GPIO10 --[1k]-- B   NPN (S8050 / 2N2222)
         |
        GND
 ```
-To confirm: piezo or magnetic buzzer; NPN transistor and diode on hand?
+**Owner confirmed (2026-12-01): magnetic buzzer (coil + magnet) -> use Option B (NPN + diode).** Option A is not used: a coil gives voltage spikes back to the GPIO and is quiet.
+To confirm: NPN transistor and 1N4148 (or 1N400x) diode on hand?
 
 ### Microphone (INMP441 type, model to confirm)
 ```
