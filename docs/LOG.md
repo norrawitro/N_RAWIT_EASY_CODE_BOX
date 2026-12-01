@@ -27,3 +27,9 @@ Every entry has the writer's name. Failures are logged with their cause.
 - Owner's resistor list saved in `docs/PARTS.md` (some voice-typed values to confirm).
 - Searched all 4-resistor sets + pull-up (series and parallel topologies). Best: series string 270/510/1k/2k + 3.3k pull-up, 16 states, min gap about 59 mV. Written in `docs/BUTTON-LADDER.md` (proposal, not wired yet).
 - Worst case with 5% tolerance overlaps -> plan: one-time calibration in code, saved to NVS.
+
+## 2026-12-01 (Claude, NRB session) - pins
+- Owner gave the header pins: 0, 1, 2, TX, RX, 3V3, GND, 5V, 3-10. Saved with a pin plan in `docs/PINS.md`.
+- Owner's plan: 2 analog pins, LEFT 4 buttons + RIGHT 4 buttons -> GPIO0 + GPIO1.
+- OLED pins still unconfirmed (5/6 vs 8/9). Proposed: I2C scan sketch to find 0x3C.
+- Owner's order: save to the repo automatically every time. Added `CLAUDE.md` with this rule.
