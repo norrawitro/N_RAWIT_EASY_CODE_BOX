@@ -1,5 +1,7 @@
 # NRB Easy Code Box: wiring table (PROPOSAL)
 
+> NOTE (Manager cloud, 2026-12-01): the button ladder sections below (parallel ladder) are the Manager's first proposal. The NRB session proposed a series-string ladder that also reads several buttons at once: see `docs/BUTTON-LADDER.md`, used by `tests/button_test/button_test.ino`. If the Owner approves it, that file replaces the button sections here. Mic and buzzer: follow the newer text in this file (NRB session).
+
 Written by Manager cloud, 2026-12-01, for the Owner. No earlier IO plan was found in the notebooks or repos, so this is a proposal. Check it before wiring. Board: ESP32-C3 (exact board and its on-board OLED pins not confirmed).
 
 ## Pins to avoid on ESP32-C3
