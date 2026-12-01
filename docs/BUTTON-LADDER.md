@@ -20,46 +20,37 @@ Parallel ladder (each button + resistor to GND): pressing two buttons puts the r
               |
              GND
 ```
-### Full schematic, both sides (Claude, 2026-12-01)
+### Schematic (one side; the other side is the same with GPIO1)
 ```
-        LEFT side (GPIO0)                      RIGHT side (GPIO1)
-
- 3V3 ──[ 3.3k ]──●──────► GPIO0         3V3 ──[ 3.3k ]──●──────► GPIO1
-                 │                                       │
-           A1 ●──┴──┐                              B1 ●──┴──┐
-              │     │                                 │     │
-            [270] [SW L1]                           [270] [SW R1]
-              │     │                                 │     │
-           A2 ●──┬──┘                              B2 ●──┬──┘
-                 │                                       │
-           A2 ●──┴──┐                              B2 ●──┴──┐
-              │     │                                 │     │
-            [510] [SW L2]                           [510] [SW R2]
-              │     │                                 │     │
-           A3 ●──┬──┘                              B3 ●──┬──┘
-                 │                                       │
-           A3 ●──┴──┐                              B3 ●──┴──┐
-              │     │                                 │     │
-            [ 1k] [SW L3]                           [ 1k] [SW R3]
-              │     │                                 │     │
-           A4 ●──┬──┘                              B4 ●──┬──┘
-                 │                                       │
-           A4 ●──┴──┐                              B4 ●──┴──┐
-              │     │                                 │     │
-            [ 2k] [SW L4]                           [ 2k] [SW R4]
-              │     │                                 │     │
-           A5 ●──┬──┘                              B5 ●──┬──┘
-                 │                                       │
- GND ────────────●                      GND ─────────────●
+3V3 --[3.3k]--+--> GPIO0
+              |
+              +------+
+              |      |
+            [270]   SW1
+              |      |
+              +------+
+              |      |
+            [510]   SW2
+              |      |
+              +------+
+              |      |
+            [1k ]   SW3
+              |      |
+              +------+
+              |      |
+            [2k ]   SW4
+              |      |
+              +------+
+              |
+             GND
 ```
-Nodes with the same name are the same point (A1 = GPIO0 node, A5 = GND).
-Each switch is connected across (in parallel with) its own resistor: pressing it shorts that resistor.
+Each switch is across its own resistor. Pressing it shorts that resistor.
 
 ### Tactile button with 4 legs (6x6 mm)
 ```
-   leg1 ●────● leg2      leg1-leg2 always connected
-        │ SW │           leg3-leg4 always connected
-   leg3 ●────● leg4      pressed: 1/2 connect to 3/4
+leg1 o----o leg2   1-2 always connected
+     |  SW  |        3-4 always connected
+leg3 o----o leg4   pressed: 1/2 connect to 3/4
 ```
 Use two **diagonal** legs (leg1 + leg4): they are always on different sides, so the wiring is right whichever way the button is turned.
 

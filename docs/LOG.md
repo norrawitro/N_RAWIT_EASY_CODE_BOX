@@ -35,3 +35,4 @@ Every entry has the writer's name. Failures are logged with their cause.
 - Owner's order: save to the repo automatically every time. Added `CLAUDE.md` with this rule.
 - ❌ Claude drifted to the OLED I2C scan. Owner corrected: **current focus = button wiring with resistors** (LEFT on GPIO0, RIGHT on GPIO1). OLED waits.
 - Owner: the short sketch was not enough. Added full ASCII schematic for LEFT/RIGHT and the 4-leg tactile button note to `docs/BUTTON-LADDER.md`.
+- Owner: two-side drawing wasted tokens and was misaligned. Replaced with one side, plain ASCII only.
