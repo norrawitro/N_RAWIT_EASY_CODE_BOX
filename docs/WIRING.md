@@ -76,7 +76,13 @@ GPIO10 --[1k]-- B   NPN (S8050 / 2N2222)
        GND
 ```
 **Owner confirmed (2026-12-01): magnetic buzzer (coil + magnet) -> use Option B (NPN + diode).** Option A is not used: a coil gives voltage spikes back to the GPIO and is quiet.
-To confirm: NPN transistor and 1N4148 (or 1N400x) diode on hand?
+Owner has no 2N2222. Any small NPN works: S8050, S9013, S9014, BC547, BC337, 2N3904 (or logic-level N-MOSFET AO3400). To confirm what is on hand.
+Temporary option if no transistor: direct drive with a diode across the buzzer (protects the GPIO), quiet.
+```
+GPIO10 --[220]--+-- (+) BUZZER (-) --+-- GND
+                |                    |
+                +--|<|-- 1N4148 -----+   (stripe to the GPIO side)
+```
 
 ### Microphone (INMP441 type, model to confirm)
 ```
