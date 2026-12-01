@@ -18,8 +18,8 @@ GPIO0, GPIO1, GPIO2, TX, RX, 3V3, GND, 5V, GPIO3, GPIO4, GPIO5, GPIO6, GPIO7, GP
 | 2 | - | free (strapping, ADC1; keep free or input that is HIGH at boot) |
 | 3 | Mic WS | planned |
 | 4 | Mic SCK | planned |
-| 5 | OLED SDA? | **to confirm** (notebook: SDA5/SCL6) |
-| 6 | OLED SCL? | **to confirm** |
+| 5 | OLED SDA? | **likely** (old record: `common-display/firmware/NrwOS/boards/c3oled.h`: SDA5/SCL6, I2C 0x3C, from the Arduino_GFX example ESP32_C3_OLED_7240; that port was compiled only, never flashed, so NOT verified on the board) |
+| 6 | OLED SCL? | **likely** (same source; confirm with the probe in `tests/button_test`) |
 | 7 | Mic SD | planned |
 | 8 | OLED SDA? (old code) / strapping | **to confirm** (old code: SDA8/SCL9) |
 | 9 | OLED SCL? (old code) / strapping, maybe BOOT button | **to confirm** |
@@ -34,3 +34,8 @@ GPIO0, GPIO1, GPIO2, TX, RX, 3V3, GND, 5V, GPIO3, GPIO4, GPIO5, GPIO6, GPIO7, GP
 
 ## Owner's plan
 2 analog pins: LEFT side 4 buttons, RIGHT side 4 buttons. GPIO0 + GPIO1 fit this (both ADC1). See `docs/BUTTON-LADDER.md`.
+
+## Old record found 2026-12-01 (Manager cloud)
+- `common-display` `c3oled.h` (board `c3oled`, ESP32-C3 4MB): OLED SSD1306 0.42" 72x40, I2C SDA 5 / SCL 6, address 0x3C; only button = BOOT on GPIO9 (`INPUT_PULLUP`). Pins taken from the Arduino_GFX example ESP32_C3_OLED_7240. Notebook note (2026-11-14, RPi session): the Owner's "0.47" OLED" is probably this 0.42" SSD1306 (to confirm).
+- The old EASY CODE OS code (SDA8/SCL9) was written for another board/wiring; do not trust it for this board.
+- GPIO9 is the BOOT button here, so do not use it for the buttons or mic.
